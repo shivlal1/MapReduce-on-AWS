@@ -1,14 +1,13 @@
-# MapReduce Word Count Assignment
+# MapReduce Word Count on AWS
 
-A distributed word counting system implemented using the MapReduce paradigm with Go, Docker, and AWS S3.
+# MapReduce on AWS
 
-## Architecture
+This project implements a simple **MapReduce pipeline** using **AWS ECS, ECR, and S3**.
 
-The system consists of three components:
-- **Splitter**: Divides input text files into 3 equal chunks
-- **Mappers** (3 instances): Count word occurrences in each chunk independently
-- **Reducer**: Aggregates results from all mappers into final word counts
-
+* **Splitter (ECS Task)**: Takes an S3 text file URL, splits it into 3 equal chunks, stores them back in S3, and returns chunk URLs.
+* **Mappers (3 ECS Tasks)**: Each mapper reads one chunk, counts word occurrences, writes results as JSON to S3, and returns output URLs.
+* **Reducer (ECS Task)**: Collects mapper outputs, aggregates word counts, saves final JSON to S3, and returns the final URL.
+  
 ## Running the Pipeline
 
 ### Step 1: Split the File
